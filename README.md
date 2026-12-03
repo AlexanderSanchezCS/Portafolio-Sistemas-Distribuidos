@@ -27,6 +27,7 @@ Sistemas Distribuidos · 6.º ciclo · Docente: Ing. José Guamán
 | [**4**](APE4_Alexander_Sanchez) | Comunicación inter-proceso (IPC) y en red con agente de IA | Python · `multiprocessing` · TCP · Ollama |
 | [**5**](APE5_Alexander_Sanchez) | De los sensores a las colas: MQTT + SQLite + RabbitMQ | Python · Mosquitto · SQLite · RabbitMQ |
 | [**6**](APE6_Alexander_Sanchez) | Sistema integral de monitoreo de flota: IoT + microservicios | Python · Spring Boot · RabbitMQ · Docker |
+| [**9**](APE9_Alexander_Sanchez) | Algoritmos de exclusión mutua distribuida: Servidor Centralizado, Ricart y Agrawala y Anillo de Token | Python · `multiprocessing` |
 | [**10**](APE10_Alexander_Sanchez) | Algoritmo de elección de coordinador (Bully) | Java · Docker |
 
 Cada carpeta contiene el informe en PDF y, en las prácticas con código, el código fuente y un `README.md` con las instrucciones de ejecución.
@@ -42,10 +43,11 @@ flowchart LR
     A3 --> A4["APE 4<br/>IPC + red + IA"]
     A4 --> A5["APE 5<br/>MQTT + RabbitMQ"]
     A5 --> A6["APE 6<br/>IoT + microservicios"]
-    A6 --> A10["APE 10<br/>Elección Bully"]
+    A6 --> A9["APE 9<br/>Exclusión mutua"]
+    A9 --> A10["APE 10<br/>Elección Bully"]
 ```
 
-Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores y, por último, la elección de un coordinador cuando un proceso falla.
+Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores, los algoritmos de exclusión mutua distribuida y, por último, la elección de un coordinador cuando un proceso falla.
 
 ---
 
