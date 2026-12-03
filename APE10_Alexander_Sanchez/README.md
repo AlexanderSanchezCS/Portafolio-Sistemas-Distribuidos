@@ -80,17 +80,18 @@ sequenceDiagram
 
 ```text
 APE10_Alexander_Sanchez/
-├── Main.java      # Clase Proceso + simulación de la elección
-├── Dockerfile     # Imagen practica-bully para ejecutar la simulación
+├── Practica_Bully/
+│   ├── Main.java      # Clase Proceso + simulación de la elección
+│   └── Dockerfile     # Imagen practica-bully para ejecutar la simulación
 ├── README.md
-└── *.pdf          # Informe de la práctica
+└── APE10_Alexander_Sánchez.pdf   # Informe de la práctica
 ```
 
 ---
 
 ##  Diseño del código
 
-Todo el programa está en `Main.java`:
+Todo el programa está en `Practica_Bully/Main.java`:
 
 | Elemento | Responsabilidad |
 |:--|:--|
@@ -111,7 +112,7 @@ El tiempo se mide con `System.nanoTime()` desde la creación de los procesos has
 Requisito: JDK 17 o superior.
 
 ```bash
-cd APE10_Alexander_Sanchez
+cd APE10_Alexander_Sanchez/Practica_Bully
 javac Main.java
 java Main        # 5 procesos (valor por defecto)
 java Main 7      # número de procesos personalizado
@@ -120,7 +121,7 @@ java Main 7      # número de procesos personalizado
 ### Con Docker
 
 ```bash
-cd APE10_Alexander_Sanchez
+cd APE10_Alexander_Sanchez/Practica_Bully
 docker build -t practica-bully .
 docker run --rm practica-bully      # 5 procesos
 docker run --rm practica-bully 3    # 3 procesos

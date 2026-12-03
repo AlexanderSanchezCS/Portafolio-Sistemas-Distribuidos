@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 **/mosquitto/data/*
 **/mosquitto/log/*
+*.class
