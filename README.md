@@ -29,8 +29,9 @@ Sistemas Distribuidos · 6.º ciclo · Docente: Ing. José Guamán
 | [**6**](APE6_Alexander_Sanchez) | Sistema integral de monitoreo de flota: IoT + microservicios | Python · Spring Boot · RabbitMQ · Docker |
 | [**9**](APE9_Alexander_Sanchez) | Algoritmos de exclusión mutua distribuida: Servidor Centralizado, Ricart y Agrawala y Anillo de Token | Python · `multiprocessing` |
 | [**10**](APE10_Alexander_Sanchez) | Algoritmo de elección de coordinador (Bully) | Java · Docker |
+| [**11**](APE11_Alexander_Sanchez) | Tolerancia a fallas bizantinas (BFT): consenso con nodos bizantinos sobre el E-commerce Distribuido | Java · Spring Boot · React · JFreeChart |
 
-Cada carpeta contiene el informe en PDF y, en las prácticas con código, el código fuente y un `README.md` con las instrucciones de ejecución.
+Cada carpeta contiene el informe en PDF y, en las prácticas con código, el código fuente (o el enlace a su repositorio) y un `README.md` con las instrucciones de ejecución.
 
 ---
 
@@ -45,9 +46,10 @@ flowchart LR
     A5 --> A6["APE 6<br/>IoT + microservicios"]
     A6 --> A9["APE 9<br/>Exclusión mutua"]
     A9 --> A10["APE 10<br/>Elección Bully"]
+    A10 --> A11["APE 11<br/>Fallas bizantinas"]
 ```
 
-Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores, los algoritmos de exclusión mutua distribuida y, por último, la elección de un coordinador cuando un proceso falla.
+Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores, los algoritmos de exclusión mutua distribuida, la elección de un coordinador cuando un proceso falla y, por último, el consenso tolerante a nodos bizantinos.
 
 ---
 
