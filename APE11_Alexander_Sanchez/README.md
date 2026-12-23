@@ -67,12 +67,16 @@ ecommerce-distribuido/
 
 ### 5.1 Descargar el código
 
+El código está dentro de este portafolio, en la carpeta `ecommerce-distribuido/`:
+
 ```bash
-git clone -b feature/ape11-bft https://github.com/AlexanderSanchezCS/Comercio-Electr-nico-Distribuido.git
-cd Comercio-Electr-nico-Distribuido
+git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
+cd Portafolio-Sistemas-Distribuidos/APE11_Alexander_Sanchez/ecommerce-distribuido
 ```
 
-Los comandos siguientes se ejecutan desde la raíz del proyecto, es decir, la carpeta que contiene `backend/` y `frontend/`.
+> También está en la rama `feature/ape11-bft` del fork [Comercio-Electr-nico-Distribuido](https://github.com/AlexanderSanchezCS/Comercio-Electr-nico-Distribuido/tree/feature/ape11-bft).
+
+Los comandos siguientes se ejecutan desde la carpeta `ecommerce-distribuido/`, que contiene `backend/` y `frontend/`.
 
 ### 5.2 Back-end (`ms-consenso`)
 
