@@ -2,7 +2,7 @@
 
 # Portafolio de Sistemas Distribuidos
 
-**Alexander Sánchez** · Ingeniería en Computación · Universidad Nacional de Loja
+**Alexander Antonio Sánchez Azuero** · Ingeniería en Computación · Universidad Nacional de Loja
 
 Sistemas Distribuidos · 6.º ciclo · Docente: Ing. José Guamán
 
@@ -27,6 +27,8 @@ Sistemas Distribuidos · 6.º ciclo · Docente: Ing. José Guamán
 | [**4**](APE4_Alexander_Sanchez) | Comunicación inter-proceso (IPC) y en red con agente de IA | Python · `multiprocessing` · TCP · Ollama |
 | [**5**](APE5_Alexander_Sanchez) | De los sensores a las colas: MQTT + SQLite + RabbitMQ | Python · Mosquitto · SQLite · RabbitMQ |
 | [**6**](APE6_Alexander_Sanchez) | Sistema integral de monitoreo de flota: IoT + microservicios | Python · Spring Boot · RabbitMQ · Docker |
+| [**7**](APE7_Alexander_Sanchez) | Análisis comparativo de algoritmos de sincronización (investigación) | Informe · LaTeX |
+| [**8**](APE8_Alexander_Sanchez) | Sincronización de relojes: Cristian, Berkeley, Lamport y vectores de tiempo | Python · VirtualBox · Wireshark |
 | [**9**](APE9_Alexander_Sanchez) | Algoritmos de exclusión mutua distribuida: Servidor Centralizado, Ricart y Agrawala y Anillo de Token | Python · `multiprocessing` |
 | [**10**](APE10_Alexander_Sanchez) | Algoritmo de elección de coordinador (Bully) | Java · Docker |
 | [**11**](APE11_Alexander_Sanchez) | Tolerancia a fallas bizantinas (BFT): consenso con nodos bizantinos sobre el E-commerce Distribuido | Java · Spring Boot · React · JFreeChart |
@@ -44,12 +46,14 @@ flowchart LR
     A3 --> A4["APE 4<br/>IPC + red + IA"]
     A4 --> A5["APE 5<br/>MQTT + RabbitMQ"]
     A5 --> A6["APE 6<br/>IoT + microservicios"]
-    A6 --> A9["APE 9<br/>Exclusión mutua"]
+    A6 --> A7["APE 7<br/>Algoritmos de sincronización"]
+    A7 --> A8["APE 8<br/>Sincronización de relojes"]
+    A8 --> A9["APE 9<br/>Exclusión mutua"]
     A9 --> A10["APE 10<br/>Elección Bully"]
     A10 --> A11["APE 11<br/>Fallas bizantinas"]
 ```
 
-Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores, los algoritmos de exclusión mutua distribuida, la elección de un coordinador cuando un proceso falla y, por último, el consenso tolerante a nodos bizantinos.
+Las prácticas avanzan desde los conceptos de arquitectura hacia sistemas completos: primero la comunicación cliente-servidor, luego la coordinación entre hilos y procesos, la comunicación por red con un agente de IA, después la mensajería asíncrona con brokers, la integración de IoT con microservicios en contenedores, el análisis teórico de los algoritmos de sincronización, la sincronización de relojes entre nodos, los algoritmos de exclusión mutua distribuida, la elección de un coordinador cuando un proceso falla y, por último, el consenso tolerante a nodos bizantinos.
 
 ---
 

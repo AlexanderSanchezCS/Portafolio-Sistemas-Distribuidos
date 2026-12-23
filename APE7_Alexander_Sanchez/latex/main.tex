@@ -1,0 +1,717 @@
+% =====================================================================
+%  Reporte Técnico APE 007 - Sistemas Distribuidos (UNL)
+%  Compilar con XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[default]{montserrat}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Montserrat}[
+    Path = fonts/ ,
+    Extension = .ttf ,
+    UprightFont = *-Regular ,
+    BoldFont = *-Bold ,
+    ItalicFont = *-Italic ,
+    BoldItalicFont = *-BoldItalic ]
+  \setsansfont{Montserrat}[
+    Path = fonts/ ,
+    Extension = .ttf ,
+    UprightFont = *-Regular ,
+    BoldFont = *-Bold ,
+    ItalicFont = *-Italic ,
+    BoldItalicFont = *-BoldItalic ]
+\fi
+
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage[top=3.2cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{pdflscape}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ---------- Colores ----------
+\definecolor{grisfondo}{gray}{0.96}
+\definecolor{grisborde}{gray}{0.70}
+\definecolor{azulunl}{RGB}{0,51,102}
+\definecolor{naranja}{RGB}{214,110,20}
+
+% ---------- Párrafos ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{label=\scriptsize$\blacksquare$, leftmargin=1.4em, itemsep=2pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=2pt}
+
+% ---------- Títulos ----------
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\small\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% ---------- Encabezado ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.15cm]{logo_unl.png}}
+\fancyhead[R]{\small FEIRNNR - Carrera de Computación}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancypagestyle{landscape}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\small\thepage}}
+
+% ---------- Leyendas ----------
+\captionsetup{font=small, labelfont=bf, labelsep=period, justification=raggedright, singlelinecheck=false}
+\captionsetup[table]{position=top, skip=4pt}
+\captionsetup[figure]{skip=6pt}
+\captionsetup[figure]{name=Figura}
+\captionsetup[table]{name=Tabla}
+
+% ---------- Código ----------
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{grisfondo},
+  frame=single, rulecolor=\color{grisborde},
+  columns=fullflexible, keepspaces=true,
+  commentstyle=\color{gray!70!black},
+  showstringspaces=false, breaklines=true,
+  xleftmargin=2pt, xrightmargin=2pt, aboveskip=6pt, belowskip=6pt,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {←}{{$\leftarrow$}}1 {≠}{{$\neq$}}1
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% =====================================================================
+\begin{center}
+  {\Large\bfseries Reporte Técnico de Actividades\\ Práctico-Experimentales} {\Large Nro. 007}
+\end{center}
+\vspace{2pt}
+
+\section{Datos de Identificación del Estudiante y la Práctica}
+
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{4.2cm}|L|}
+\hline
+Nombre del estudiante(s) & Alexander Antonio Sánchez Azuero \\ \hline
+Asignatura & Sistemas Distribuidos \\ \hline
+Ciclo & 6to \\ \hline
+Unidad & Dos \\ \hline
+Resultado de aprendizaje de la unidad & R3. Explica porque los sistemas no distribuidos pueden ser simultáneamente consistentes, disponible/válido, y tolerante a particiones, bajo los principios de solidaridad, transparencia, responsabilidad y honestidad. \\ \hline
+Práctica Nro. & 7 \\ \hline
+Título de la Práctica & Análisis Comparativo de Algoritmos de Sincronización \\ \hline
+Nombre del Docente & José O. Guamán Q. \\ \hline
+Fecha & 10 de noviembre de 2026 \newline 13 de noviembre de 2026 \\ \hline
+Horario & Martes 10h30 a 11h30 \newline Viernes 07h30 a 09h30 \\ \hline
+Lugar & Aula \\ \hline
+Tiempo planificado en el Sílabo & 3 horas \\ \hline
+\end{tabularx}
+
+\section{Objetivo(s) de la Práctica}
+
+Analizar teóricamente los principales algoritmos de sincronización utilizados en sistemas concurrentes y distribuidos, identificando sus características, ventajas, desventajas y aplicaciones en la gestión de procesos e hilos.
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+  \item Comprender el concepto de sincronización y exclusión mutua en sistemas operativos.
+  \item Identificar el funcionamiento de algoritmos clásicos como Peterson y Dekker.
+  \item Comparar mecanismos modernos de sincronización como mutex, semáforos y monitores.
+  \item Analizar las diferencias entre espera activa y espera bloqueante.
+  \item Evaluar la eficiencia y escalabilidad de los algoritmos en distintos escenarios.
+  \item Reconocer la importancia de la sincronización en sistemas distribuidos.
+\end{itemize}
+
+\section{Materiales y reactivos}
+
+\subsection{Recursos tecnológicos}
+\begin{itemize}
+  \item Computadora portátil con sistema operativo Linux (CachyOS).
+  \item Overleaf como editor de \LaTeX{} para la redacción del reporte.
+  \item Navegador web y acceso a bases bibliográficas (ACM Digital Library, IEEE Xplore).
+\end{itemize}
+
+\subsection{Recursos bibliográficos}
+\begin{itemize}
+  \item Textos de sistemas operativos y de sistemas distribuidos.
+  \item Artículos originales sobre exclusión mutua publicados en revistas de la ACM y del IEEE.
+  \item Documentación de las bibliotecas de concurrencia de C (POSIX Threads), Java y Python.
+\end{itemize}
+
+% =====================================================================
+\section{Procedimiento / Metodología}
+
+La investigación se organizó en cuatro fases, que se resumen en la Tabla~\ref{tab:fases}. Cada algoritmo se estudió con el mismo esquema: problema que resuelve, funcionamiento, propiedades que garantiza y limitaciones.
+
+\begin{table}[H]
+\caption{Fases de la metodología aplicada.}
+\label{tab:fases}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.6cm}|L|P{4.2cm}|}
+\hline
+Fase & Actividad & Producto \\ \hline
+1. Revisión & Lectura del material de la asignatura \cite{guaman}, de textos de referencia y de los artículos originales de cada algoritmo. & Conceptos y definiciones base. \\ \hline
+2. Análisis & Estudio del funcionamiento de cada algoritmo, con trazas de ejecución paso a paso. & Parte 1: investigación teórica. \\ \hline
+3. Comparación & Evaluación de todos los mecanismos con los mismos criterios. & Parte 2: tablas comparativas. \\ \hline
+4. Interpretación & Selección del mecanismo más adecuado para cada escenario. & Parte 3: recomendaciones por escenario. \\ \hline
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Parte 1: Investigación teórica}
+
+\subsubsection{Concurrencia y condición de carrera}
+
+Un sistema es concurrente cuando varios procesos o hilos tienen la ejecución iniciada y sin terminar al mismo tiempo. En un procesador de un solo núcleo el planificador del sistema operativo intercala sus instrucciones; en uno multinúcleo, además, pueden ejecutarse en paralelo. La concurrencia en sí no es un problema: lo es cuando dos hilos acceden al mismo dato y al menos uno lo modifica, porque el resultado pasa a depender del orden en que el planificador intercala sus instrucciones \cite{stallings}.
+
+Como ejemplo se considera una tienda en línea con una sola unidad de un producto en inventario. Dos clientes la compran casi al mismo tiempo y cada compra la atiende un hilo distinto que ejecuta: \emph{leer stock}, \emph{verificar que sea mayor que cero}, \emph{restar uno y guardar}. La Tabla~\ref{tab:carrera} muestra una intercalación posible.
+
+\begin{table}[H]
+\caption{Traza de una condición de carrera sobre el inventario (stock inicial = 1).}
+\label{tab:carrera}
+\begin{tabularx}{\textwidth}{|c|L|L|c|}
+\hline
+\textbf{Paso} & \textbf{Hilo H1 (cliente A)} & \textbf{Hilo H2 (cliente B)} & \textbf{stock} \\ \hline
+1 & Lee \code{stock} y obtiene 1 & --- & 1 \\ \hline
+2 & --- & Lee \code{stock} y obtiene 1 & 1 \\ \hline
+3 & Verifica $1 > 0$: confirma la venta & --- & 1 \\ \hline
+4 & Guarda $1 - 1 = 0$ & --- & 0 \\ \hline
+5 & --- & Verifica $1 > 0$ con su lectura anterior: confirma la venta & 0 \\ \hline
+6 & --- & Guarda $1 - 1 = 0$ & 0 \\ \hline
+\end{tabularx}
+\end{table}
+
+El inventario termina en cero, pero se confirmaron dos ventas de un producto que solo tenía una unidad. El error no aparece en todas las ejecuciones: si H1 completa los tres pasos antes de que H2 lea, el resultado es correcto. Por eso las condiciones de carrera son difíciles de reproducir. La sincronización consiste en hacer que los pasos 1 a 4 de un hilo se ejecuten como una unidad indivisible frente al otro.
+
+\subsubsection{Conceptos fundamentales}
+
+La Tabla~\ref{tab:conceptos} reúne los conceptos que se usan en el resto del reporte, cada uno con un ejemplo aplicado al caso del inventario.
+
+\begin{table}[H]
+\caption{Conceptos fundamentales de sincronización.}
+\label{tab:conceptos}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.8cm}|L|P{4.6cm}|}
+\hline
+Concepto & Definición & Ejemplo \\ \hline
+Sección crítica & Fragmento de código que accede a un recurso compartido y que no debe ejecutarse por más de un proceso a la vez. & Los pasos de leer, verificar y actualizar el \code{stock}. \\ \hline
+Exclusión mutua & Propiedad que asegura que, mientras un proceso está en su sección crítica, ningún otro entra a la sección crítica del mismo recurso. & Si H1 está actualizando el \code{stock}, H2 debe esperar. \\ \hline
+Operación atómica & Operación que se ejecuta completa o no se ejecuta, sin que otro hilo observe un estado intermedio. & Un decremento del \code{stock} hecho con una instrucción atómica del procesador. \\ \hline
+Espera activa & El proceso repite la consulta de una condición en un ciclo, ocupando el procesador mientras espera. & \code{while (ocupado) \{\}} \\ \hline
+Espera bloqueante & El sistema operativo suspende al proceso y lo reactiva cuando la condición se cumple; no consume CPU mientras espera. & H2 se duerme hasta que H1 libera el candado. \\ \hline
+Deadlock & Bloqueo permanente de un grupo de procesos en el que cada uno espera un recurso retenido por otro del mismo grupo. & H1 tiene el candado del \code{stock} y espera el de pagos; H2 tiene el de pagos y espera el del \code{stock}. \\ \hline
+Inanición & Un proceso nunca consigue entrar a la sección crítica porque otros siempre se le adelantan. & Un cliente cuya compra se pospone de forma indefinida. \\ \hline
+Livelock & Los procesos cambian de estado continuamente para cederse el paso, pero ninguno avanza. & Dos hilos que retiran su solicitud a la vez y la vuelven a hacer a la vez. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Requisitos de una solución correcta}
+
+Dijkstra planteó en 1965 el problema de coordinar $N$ procesos que solo se comunican mediante variables compartidas \cite{dijkstra65}. Desde entonces se acepta que una solución al problema de la sección crítica debe cumplir los tres requisitos de la Tabla~\ref{tab:requisitos} \cite{stallings, herlihy}.
+
+\begin{table}[H]
+\caption{Requisitos de una solución al problema de la sección crítica.}
+\label{tab:requisitos}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.8cm}|L|L|}
+\hline
+Requisito & Qué exige & Qué ocurre si no se cumple \\ \hline
+Exclusión mutua & Como máximo un proceso dentro de la sección crítica. & Condiciones de carrera y datos inconsistentes. \\ \hline
+Progreso & Si la sección crítica está libre y hay interesados, la decisión de quién entra no se aplaza indefinidamente ni la toman procesos ajenos a ella. & Deadlock o livelock: nadie entra aunque el recurso esté libre. \\ \hline
+Espera limitada & Existe un límite en la cantidad de veces que otros pueden entrar antes que un proceso que ya lo solicitó. & Inanición de algún proceso. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Algoritmo de Peterson}
+
+El algoritmo de Peterson resuelve el problema para dos procesos usando solo lecturas y escrituras sobre memoria compartida \cite{herlihy}. Cada proceso tiene una bandera \code{interesado[i]} que indica que quiere entrar, y ambos comparten la variable \code{favorecido}, que decide el empate. El código del proceso $i$, con $j = 1 - i$, es:
+
+\begin{lstlisting}
+interesado[i] = true;        // anuncia que quiere entrar
+favorecido = j;              // cede la prioridad al otro
+while (interesado[j] && favorecido == j)
+    ;                        // espera activa
+/* ----- SECCIÓN CRÍTICA ----- */
+interesado[i] = false;       // libera
+\end{lstlisting}
+
+La clave está en que cada proceso, antes de esperar, cede la prioridad al otro. Si ambos llegan al mismo tiempo, los dos escriben en \code{favorecido}, pero la variable conserva solo la última escritura. El proceso que escribió último queda en espera y el otro entra. La Tabla~\ref{tab:traza-peterson} muestra este caso.
+
+\begin{table}[H]
+\caption{Traza del algoritmo de Peterson con llegada simultánea de P0 y P1.}
+\label{tab:traza-peterson}
+\begin{tabularx}{\textwidth}{|c|L|L|c|c|c|}
+\hline
+\textbf{Paso} & \textbf{P0} & \textbf{P1} & \textbf{int[0]} & \textbf{int[1]} & \textbf{fav.} \\ \hline
+1 & \code{interesado[0] = true} & --- & T & F & -- \\ \hline
+2 & --- & \code{interesado[1] = true} & T & T & -- \\ \hline
+3 & \code{favorecido = 1} & --- & T & T & 1 \\ \hline
+4 & --- & \code{favorecido = 0} & T & T & 0 \\ \hline
+5 & Evalúa \code{int[1] \&\& fav == 1}: falso. \textbf{Entra.} & Evalúa \code{int[0] \&\& fav == 0}: verdadero. Espera. & T & T & 0 \\ \hline
+6 & Sale: \code{interesado[0] = false} & Su condición pasa a falso. \textbf{Entra.} & F & T & 0 \\ \hline
+\end{tabularx}
+\end{table}
+
+La traza confirma los tres requisitos: nunca hay dos procesos dentro (exclusión mutua), si uno solo está interesado entra sin esperar (progreso) y, como cada proceso cede la prioridad al anunciarse, ninguno puede entrar dos veces seguidas mientras el otro espera (espera limitada).
+
+Su debilidad práctica es que supone que las escrituras en memoria se observan en el mismo orden en que se ejecutan. Los procesadores y compiladores actuales reordenan accesos a memoria para ganar rendimiento, por lo que en hardware real se necesitan variables atómicas o barreras de memoria para que el algoritmo siga siendo correcto \cite{herlihy}.
+
+\subsubsection{Algoritmo de Dekker}
+
+El algoritmo de Dekker fue la primera solución correcta por software para dos procesos. Usa las mismas dos ideas, banderas de interés y una variable de turno, pero resuelve el conflicto de otra forma: cuando ambos quieren entrar, el proceso que no tiene el turno retira temporalmente su bandera, espera a que le toque y vuelve a anunciarse \cite{stallings}.
+
+\begin{lstlisting}
+interesado[i] = true;
+while (interesado[j]) {          // hay competencia
+    if (turno == j) {
+        interesado[i] = false;   // se retira
+        while (turno == j) ;     // espera su turno
+        interesado[i] = true;    // se vuelve a anunciar
+    }
+}
+/* ----- SECCIÓN CRÍTICA ----- */
+turno = j;                       // entrega el turno al salir
+interesado[i] = false;
+\end{lstlisting}
+
+La Tabla~\ref{tab:dekker-peterson} compara ambos algoritmos en los aspectos en que difieren.
+
+\begin{table}[H]
+\caption{Diferencias entre los algoritmos de Dekker y Peterson.}
+\label{tab:dekker-peterson}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{3.4cm}|L|L|}
+\hline
+Criterio & Dekker & Peterson \\ \hline
+Resolución del conflicto & El proceso sin turno retira su bandera y la vuelve a levantar después. & El último en escribir \code{favorecido} espera sin retirar su bandera. \\ \hline
+Momento en que se asigna el turno & Al salir de la sección crítica. & Al intentar entrar. \\ \hline
+Estructura & Dos ciclos anidados y una condición interna. & Un solo ciclo con una condición compuesta. \\ \hline
+Riesgo de livelock en variantes previas & Sí; la variable de turno es la que lo evita. & No. \\ \hline
+Facilidad de demostración & Media. & Alta; suele usarse para enseñar el tema. \\ \hline
+\end{tabularx}
+\end{table}
+
+Ambos cumplen los tres requisitos de la Tabla~\ref{tab:requisitos} y ambos usan espera activa. Ninguno se extiende directamente a más de dos procesos; para $N$ procesos con memoria compartida la solución clásica es el algoritmo de la panadería de Lamport, en el que cada proceso toma un número, como en la fila de una panadería, y entra el de número menor \cite{bakery}.
+
+\subsubsection{Soporte del hardware: instrucciones atómicas}
+
+Las soluciones por software son costosas y sensibles al reordenamiento de memoria. Por eso los procesadores ofrecen instrucciones que leen y modifican una posición de memoria en un solo paso indivisible. Sobre ellas se construyen los spinlocks y, en última instancia, los mutex y semáforos del sistema operativo \cite{herlihy, anderson}. La Tabla~\ref{tab:atomicas} resume las más comunes.
+
+\begin{table}[H]
+\caption{Instrucciones atómicas usadas para construir mecanismos de sincronización.}
+\label{tab:atomicas}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{3.0cm}|L|P{4.4cm}|}
+\hline
+Instrucción & Qué hace de forma atómica & Uso típico \\ \hline
+Test-and-set & Devuelve el valor anterior de una variable y la deja en verdadero. & Spinlock básico: se repite hasta obtener falso. \\ \hline
+Compare-and-swap (CAS) & Escribe un valor nuevo solo si la variable tiene el valor esperado; informa si lo logró. & Contadores y estructuras de datos sin candados. \\ \hline
+Fetch-and-add & Suma una cantidad a la variable y devuelve el valor anterior. & Spinlock por turnos (\emph{ticket lock}), que atiende en orden de llegada. \\ \hline
+\end{tabularx}
+\end{table}
+
+Con CAS, por ejemplo, el caso del inventario se corrige sin candados: el hilo lee el \code{stock}, calcula el nuevo valor e intenta escribirlo solo si el \code{stock} sigue igual a lo que leyó. Si otro hilo lo cambió entretanto, la operación falla y el hilo vuelve a intentarlo con el valor actualizado.
+
+\subsubsection{Semáforos, mutex, monitores y spinlocks}
+
+\textbf{Semáforo.} Propuesto por Dijkstra, es una variable entera que solo se modifica con dos operaciones atómicas: \code{wait()} (o P), que decrementa el contador y bloquea al hilo si no hay unidades disponibles, y \code{signal()} (o V), que lo incrementa y despierta a un hilo en espera. Un semáforo inicializado en $k$ controla un recurso con $k$ unidades, como un grupo de cinco conexiones a una base de datos; inicializado en cero sirve para que un hilo avise a otro que ocurrió un evento \cite{downey}.
+
+\textbf{Mutex.} Es un candado de exclusión mutua con dueño: el hilo que ejecuta \code{lock()} es el único que puede ejecutar \code{unlock()}. Si el candado está tomado, el hilo que lo solicita suele quedar suspendido. Muchas implementaciones son adaptativas: esperan activamente unos instantes y, si el candado no se libera, suspenden al hilo \cite{stallings}.
+
+\textbf{Monitor.} Es una construcción del lenguaje que encapsula datos compartidos junto con los procedimientos que los manipulan, y garantiza que solo un hilo a la vez ejecute dentro de él. Para esperar condiciones, como que un búfer tenga espacio, usa variables de condición con operaciones \code{wait} y \code{signal} \cite{stallings}.
+
+\textbf{Spinlock.} Es un candado de espera activa construido con una instrucción atómica. El hilo no se suspende: repite el intento hasta obtener el candado. Conviene cuando la espera esperada es más corta que el costo de suspender y reactivar un hilo, y solo en sistemas con varios núcleos. Anderson mostró que, cuando muchos procesadores consultan la misma variable, el tráfico de coherencia de caché degrada el rendimiento, y propuso alternativas con colas y espera con retroceso \cite{anderson}.
+
+La Tabla~\ref{tab:apis} muestra cómo se usa cada mecanismo en tres lenguajes, y la Tabla~\ref{tab:espera} compara los dos tipos de espera.
+
+\begin{table}[H]
+\caption{Mecanismos de sincronización en bibliotecas de uso común.}
+\label{tab:apis}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.2cm}|L|L|L|}
+\hline
+Mecanismo & C (POSIX Threads) & Java & Python \\ \hline
+Mutex & \code{pthread\_mutex\_lock()} / \code{unlock()} & \code{ReentrantLock}, bloques \code{synchronized} & \code{threading.Lock} \\ \hline
+Semáforo & \code{sem\_wait()} / \code{sem\_post()} & \code{java.util.concurrent. Semaphore} & \code{threading.Semaphore} \\ \hline
+Monitor / condición & \code{pthread\_cond\_wait()} / \code{signal()} & \code{synchronized} con \code{wait()} / \code{notify()} & \code{threading.Condition} \\ \hline
+Spinlock & \code{pthread\_spin\_lock()} & Ciclo sobre \code{AtomicBoolean} & No tiene una primitiva propia \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Comparación entre espera activa y espera bloqueante.}
+\label{tab:espera}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{3.6cm}|L|L|}
+\hline
+Criterio & Espera activa & Espera bloqueante \\ \hline
+Uso de CPU mientras espera & Ocupa el núcleo al 100\,\%. & Prácticamente nulo. \\ \hline
+Tiempo de reacción al liberarse el recurso & Inmediato. & Requiere que el planificador reactive al hilo. \\ \hline
+Cambio de contexto & No hay. & Hay uno al dormir y otro al despertar. \\ \hline
+Con un solo núcleo & Inadecuada: impide avanzar al hilo que tiene el recurso. & Adecuada. \\ \hline
+Mecanismos que la usan & Peterson, Dekker, panadería, spinlock. & Semáforo, mutex, monitor. \\ \hline
+Cuándo conviene & Esperas más cortas que un cambio de contexto. & Esperas largas o de duración desconocida. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Algoritmo de Lamport para exclusión mutua distribuida}
+
+En un sistema distribuido los nodos no comparten memoria ni un reloj físico común, de modo que no es posible usar una variable compartida ni un mutex. Lamport resolvió el problema con relojes lógicos: cada nodo mantiene un contador que incrementa en cada evento y, al recibir un mensaje con marca $t$, ajusta su contador a $\max(\text{propio}, t) + 1$. Así se obtiene un orden total de las solicitudes, desempatando por identificador de nodo \cite{kshemkalyani, coulouris}. El algoritmo supone canales confiables y con entrega en orden (FIFO) y funciona así:
+
+\begin{enumerate}
+  \item Para solicitar la sección crítica, el nodo $P_i$ coloca \code{REQUEST}$(t_i, i)$ en su cola local y lo envía a los otros $N-1$ nodos.
+  \item Cada nodo que recibe la solicitud la inserta en su cola, ordenada por marca de tiempo, y responde con \code{REPLY}.
+  \item $P_i$ entra cuando su solicitud encabeza su cola y ha recibido de cada uno de los demás nodos un mensaje con marca mayor que $t_i$.
+  \item Al salir, $P_i$ envía \code{RELEASE} y todos retiran su solicitud de la cola.
+\end{enumerate}
+
+Cada entrada cuesta $3(N-1)$ mensajes: $N-1$ de cada tipo. La Figura~\ref{fig:lamport} representa una entrada con tres nodos.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  msg/.style={-{Stealth[length=2.2mm]}, thick},
+  req/.style={msg, azulunl},
+  rep/.style={msg, naranja, dashed},
+  rel/.style={msg, black!60, dotted}]
+  % líneas de tiempo
+  \foreach \y/\n in {2.6/P1, 1.3/P2, 0/P3} {
+    \draw[thick] (0,\y) -- (12.6,\y);
+    \node[left, font=\small\bfseries] at (0,\y) {\n};
+  }
+  % REQUEST de P2 (marca 1)
+  \fill (0.8,1.3) circle (1.6pt) node[below, font=\scriptsize] {$t=1$};
+  \draw[req] (0.8,1.3) -- (2.8,2.6) node[above, font=\scriptsize, black] {$t=2$};
+  \draw[req] (0.8,1.3) -- (2.8,0)   node[below, font=\scriptsize, black] {$t=2$};
+  % REPLY
+  \draw[rep] (3.2,2.6) -- (5.2,1.3);
+  \draw[rep] (3.2,0)   -- (5.2,1.3);
+  % SC de P2
+  \draw[fill=azulunl!15, draw=azulunl] (5.4,1.08) rectangle (8.6,1.52);
+  \node[font=\scriptsize] at (7.0,1.3) {P2 en la sección crítica};
+  % RELEASE
+  \draw[rel] (8.8,1.3) -- (10.8,2.6);
+  \draw[rel] (8.8,1.3) -- (10.8,0);
+  \node[font=\scriptsize, align=left, anchor=west] at (10.9,2.2) {retira la\\solicitud};
+  \node[font=\scriptsize, align=left, anchor=west] at (10.9,0.4) {retira la\\solicitud};
+  % leyenda
+  \begin{scope}[shift={(0.6,-1.0)}]
+    \draw[req] (0,0) -- (0.8,0); \node[right, font=\scriptsize] at (0.85,0) {\texttt{REQUEST}};
+    \draw[rep] (3.0,0) -- (3.8,0); \node[right, font=\scriptsize] at (3.85,0) {\texttt{REPLY}};
+    \draw[rel] (6.0,0) -- (6.8,0); \node[right, font=\scriptsize] at (6.85,0) {\texttt{RELEASE}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Entrada de P2 a la sección crítica con el algoritmo de Lamport para tres nodos. Elaboración propia.}
+\label{fig:lamport}
+\end{figure}
+
+En la Figura~\ref{fig:lamport} se observa que P2 envía su solicitud con marca 1 y que P1 y P3, al recibirla, adelantan su reloj lógico a 2 antes de responder. P2 entra a la sección crítica solo cuando tiene las dos respuestas y su solicitud encabeza la cola; al salir, el mensaje \code{RELEASE} hace que los demás nodos eliminen esa solicitud. En total se intercambian seis mensajes, que coinciden con $3(N-1)$ para $N = 3$.
+
+\subsubsection{Algoritmo de Ricart-Agrawala}
+
+Ricart y Agrawala optimizaron el algoritmo de Lamport fusionando la respuesta con la liberación: un nodo no responde a una solicitud mientras tenga prioridad sobre ella, y envía las respuestas pendientes al salir de la sección crítica. Con ello desaparece el mensaje \code{RELEASE} y cada entrada cuesta $2(N-1)$ mensajes \cite{kshemkalyani, coulouris}. La regla que aplica un nodo $P_i$ al recibir \code{REQUEST}$(t_j, j)$ se resume en la Tabla~\ref{tab:ra-regla}.
+
+\begin{table}[H]
+\caption{Regla de respuesta de Ricart-Agrawala ante una solicitud $(t_j, j)$.}
+\label{tab:ra-regla}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{5.4cm}|L|}
+\hline
+Estado de $P_i$ & Acción \\ \hline
+No le interesa la sección crítica & Responde \code{REPLY} de inmediato. \\ \hline
+Está dentro de la sección crítica & Guarda la solicitud y responde al salir. \\ \hline
+También la solicitó y $(t_i, i) < (t_j, j)$ & Tiene prioridad: guarda la solicitud y responde al salir. \\ \hline
+También la solicitó y $(t_i, i) > (t_j, j)$ & No tiene prioridad: responde \code{REPLY} de inmediato. \\ \hline
+\end{tabularx}
+\end{table}
+
+Tanto Lamport como Ricart-Agrawala exigen la participación de todos los nodos: si uno falla y deja de responder, ninguna solicitud puede completarse. Esta dependencia motivó otros enfoques, como el de Suzuki y Kasami, en el que circula un único \emph{token} y solo quien lo posee entra, con a lo sumo $N$ mensajes por entrada \cite{suzuki}, y el de Maekawa, en el que cada nodo pide permiso solo a un subconjunto (quórum) de unos $\sqrt{N}$ nodos, con entre $3\sqrt{N}$ y $5\sqrt{N}$ mensajes \cite{maekawa}.
+
+\begin{table}[H]
+\caption{Algoritmos de exclusión mutua distribuida \cite{kshemkalyani, coulouris, suzuki, maekawa}.}
+\label{tab:distribuidos}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.6cm}|P{2.3cm}|P{2.9cm}|L|}
+\hline
+Algoritmo & Mensajes por entrada & Retardo de sincronización & Punto débil \\ \hline
+Centralizado & 3 & $2T$ & El coordinador es un punto único de falla. \\ \hline
+Anillo con token & De 1 a $\infty$ & De 0 a $(N-1)T$ & El token circula aunque nadie lo pida; si se pierde hay que regenerarlo. \\ \hline
+Lamport & $3(N-1)$ & $T$ & Requiere canales FIFO y respuesta de todos los nodos. \\ \hline
+Ricart-Agrawala & $2(N-1)$ & $T$ & Requiere respuesta de todos los nodos. \\ \hline
+Suzuki-Kasami & 0 o $N$ & 0 o $T$ & La pérdida del token detiene el sistema. \\ \hline
+Maekawa & $3\sqrt{N}$ a $5\sqrt{N}$ & $2T$ & Puede producir deadlock sin mensajes adicionales. \\ \hline
+\end{tabularx}
+\par\smallskip{\footnotesize $T$: tiempo de transmisión de un mensaje. El retardo de sincronización es el tiempo entre la salida de un nodo de la sección crítica y la entrada del siguiente.}
+\end{table}
+
+La Figura~\ref{fig:mensajes} grafica el número de mensajes por entrada de la Tabla~\ref{tab:distribuidos} en función del número de nodos.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.2cm,
+  xlabel={Número de nodos $N$}, ylabel={Mensajes por entrada},
+  xmin=2, xmax=20, ymin=0, ymax=60,
+  xtick={2,4,...,20},
+  grid=major, grid style={gray!25},
+  legend pos=north west, legend style={font=\scriptsize, draw=gray!50},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  every axis plot/.append style={thick}]
+  \addplot[azulunl, domain=2:20, samples=19, mark=*, mark size=1.2pt] {3*(x-1)};
+  \addlegendentry{Lamport: $3(N-1)$}
+  \addplot[naranja, domain=2:20, samples=19, mark=square*, mark size=1.2pt] {2*(x-1)};
+  \addlegendentry{Ricart-Agrawala: $2(N-1)$}
+  \addplot[green!50!black, domain=2:20, samples=19, mark=triangle*, mark size=1.4pt] {x};
+  \addlegendentry{Suzuki-Kasami: $N$}
+  \addplot[violet, domain=2:20, samples=50, dashed] {3*sqrt(x)};
+  \addlegendentry{Maekawa (mínimo): $3\sqrt{N}$}
+  \addplot[gray, domain=2:20, samples=2] {3};
+  \addlegendentry{Centralizado: 3}
+\end{axis}
+\end{tikzpicture}
+\caption{Mensajes por entrada a la sección crítica según el número de nodos. Elaboración propia a partir de las expresiones de la Tabla~\ref{tab:distribuidos}.}
+\label{fig:mensajes}
+\end{figure}
+
+En la Figura~\ref{fig:mensajes} se observa que los algoritmos basados en permisos de todos los nodos crecen de forma lineal con pendientes distintas: con 10 nodos, Lamport necesita 27 mensajes y Ricart-Agrawala 18. Suzuki-Kasami requiere 10 en el peor caso, y Maekawa crece más despacio porque solo consulta a su quórum. El centralizado se mantiene en 3, a costa de depender de un único coordinador.
+
+% ---------------------------------------------------------------------
+\subsection{Parte 2: Análisis comparativo}
+
+La Tabla~\ref{tab:comparativa} aplica los criterios de la guía a los nueve mecanismos estudiados. La Tabla~\ref{tab:propiedades} complementa la comparación con las propiedades formales que cumple cada uno.
+
+\begin{table}[H]
+\caption{Propiedades que cumple cada mecanismo.}
+\label{tab:propiedades}
+\small
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.3cm}|P{1.6cm}|P{1.4cm}|P{2.3cm}|P{1.5cm}|L|}
+\hline
+Mecanismo & Exclusión mutua & Progreso & Espera limitada & Sin espera activa & Requiere \\ \hline
+Peterson & Sí & Sí & Sí & No & Memoria compartida y orden de escrituras \\ \hline
+Dekker & Sí & Sí & Sí & No & Memoria compartida y orden de escrituras \\ \hline
+Panadería & Sí & Sí & Sí (FIFO) & No & Memoria compartida \\ \hline
+Semáforo & Sí (binario) & Sí & Depende de la cola & Sí & Soporte del sistema operativo \\ \hline
+Mutex & Sí & Sí & Depende del SO & Sí & Soporte del sistema operativo \\ \hline
+Monitor & Sí & Sí & Depende del lenguaje & Sí & Soporte del lenguaje \\ \hline
+Spinlock (TAS) & Sí & Sí & No & No & Instrucción atómica del procesador \\ \hline
+Lamport distribuido & Sí & Sí & Sí & Sí & Canales FIFO y confiables \\ \hline
+Ricart-Agrawala & Sí & Sí & Sí & Sí & Canales confiables \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{landscape}
+\thispagestyle{landscape}
+\begin{table}[p]
+\caption{Análisis comparativo de los algoritmos y mecanismos de sincronización.}
+\label{tab:comparativa}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{|>{\bfseries}P{2.2cm}|P{1.8cm}|P{3.4cm}|P{2.6cm}|L|P{3.2cm}|P{3.3cm}|}
+\hline
+Algoritmo & Procesos soportados & Complejidad & Consumo de CPU & Escalabilidad & Facilidad de implementación & Aplicaciones prácticas \\ \hline
+Peterson & 2 & $O(1)$ sin competencia; espera no acotada en tiempo bajo competencia & Alto mientras espera (espera activa) & Nula: limitado a dos procesos & Sencillo de escribir; en hardware actual exige barreras de memoria & Docencia y demostraciones formales \\ \hline
+Dekker & 2 & $O(1)$ sin competencia & Alto mientras espera & Nula: limitado a dos procesos & Media: ciclos anidados difíciles de verificar & Referencia histórica \\ \hline
+Panadería (Lamport) & $N$ & $O(N)$ para entrar: revisa el número de todos los procesos & Alto mientras espera & Baja: el costo crece con $N$ y los números no tienen límite & Media & Base teórica de la exclusión mutua para $N$ procesos \\ \hline
+Semáforo & $N$ & $O(1)$ por operación, más un cambio de contexto si bloquea & Bajo: el hilo se suspende & Buena & Media: un \code{wait()} o \code{signal()} mal ubicado provoca bloqueos & Productor-consumidor, grupos de conexiones, límite de accesos \\ \hline
+Mutex & $N$ & $O(1)$ si está libre, más un cambio de contexto si bloquea & Bajo & Buena con secciones críticas cortas; se degrada si muchos hilos compiten & Alta & Proteger estructuras de datos compartidas en aplicaciones multihilo \\ \hline
+Monitor & $N$ & Similar al mutex, más la gestión de variables de condición & Bajo & Buena & Alta si el lenguaje lo ofrece (Java) & Clases con estado compartido y colas con condición \\ \hline
+Spinlock & $N$ & Cada intento es una instrucción atómica; el tiempo depende de la competencia & Alto mientras espera & Baja en la versión simple por el tráfico de caché; buena con colas & Alta en la versión simple & Núcleo del sistema operativo, manejadores de interrupción \\ \hline
+Lamport distribuido & $N$ nodos & $3(N-1)$ mensajes por entrada & Bajo: el costo está en la red & Baja: participan todos los nodos & Baja: colas ordenadas y relojes lógicos & Fundamento para ordenar eventos en sistemas distribuidos \\ \hline
+Ricart-Agrawala & $N$ nodos & $2(N-1)$ mensajes por entrada & Bajo: el costo está en la red & Baja, aunque mejor que Lamport & Baja & Recursos compartidos en grupos pequeños de nodos con red confiable \\ \hline
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+
+
+En la comparación se distinguen tres familias. Peterson, Dekker y la panadería resuelven el problema solo con memoria compartida y espera activa, por lo que hoy tienen valor sobre todo conceptual. Semáforos, mutex y monitores delegan la espera al sistema operativo o al lenguaje y son los que se usan en aplicaciones reales. Lamport y Ricart-Agrawala trasladan el problema a la red: su costo deja de medirse en ciclos de CPU y pasa a medirse en mensajes y en tolerancia a fallos.
+
+% ---------------------------------------------------------------------
+\subsection{Parte 3: Interpretación}
+
+\subsubsection{Mecanismo más eficiente según el escenario}
+
+\textbf{Sistemas multicore.} En una aplicación de propósito general el mecanismo más eficiente es el mutex, preferiblemente adaptativo: si el candado se libera en pocos instantes se comporta como un spinlock, y si no, suspende al hilo y deja el núcleo para otro trabajo. El spinlock solo supera al mutex cuando la sección crítica dura menos que un cambio de contexto y el hilo que tiene el candado está ejecutándose en otro núcleo, como ocurre dentro del kernel. Con muchos núcleos, la versión simple pierde rendimiento por la competencia sobre una misma línea de caché, y se prefieren variantes con cola \cite{anderson, herlihy}.
+
+\textbf{Sistemas distribuidos.} Entre los dos algoritmos de la guía, Ricart-Agrawala es más eficiente porque elimina un tercio de los mensajes de Lamport. Sin embargo, ambos dependen de que todos los nodos respondan. Si el número de nodos crece, el token de Suzuki-Kasami o los quórums de Maekawa reducen el tráfico (Figura~\ref{fig:mensajes}); y si la simplicidad pesa más que la tolerancia a fallos, un coordinador central resulta suficiente.
+
+\textbf{Aplicaciones de tiempo real.} En tiempo real importa más acotar el peor tiempo de espera que el rendimiento promedio. Un mutex común puede provocar inversión de prioridades: una tarea de alta prioridad espera un candado que tiene una de baja prioridad, y esta es desplazada por otra de prioridad media, con lo que la tarea urgente queda retrasada sin límite. El mecanismo adecuado es un mutex con herencia de prioridad, que eleva temporalmente la prioridad de quien tiene el candado mientras haya tareas más prioritarias esperando \cite{stallings}.
+
+La Tabla~\ref{tab:escenarios} resume estas recomendaciones.
+
+\begin{table}[H]
+\caption{Mecanismo recomendado por escenario.}
+\label{tab:escenarios}
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{3.3cm}|P{3.2cm}|L|P{3.3cm}|}
+\hline
+Escenario & Recomendado & Justificación & Riesgo a vigilar \\ \hline
+Multinúcleo, aplicación general & Mutex adaptativo & No consume CPU en esperas largas y es simple de usar. & Deadlock si se toman varios candados en distinto orden. \\ \hline
+Multinúcleo, kernel con secciones muy cortas & Spinlock con cola & Evita el cambio de contexto y atiende en orden de llegada. & Desperdicio de CPU si el poseedor es suspendido. \\ \hline
+Productor-consumidor & Semáforos o monitor & Cuentan espacios y elementos, y permiten avisar entre hilos. & Orden incorrecto de \code{wait()}. \\ \hline
+Distribuido, pocos nodos y red estable & Ricart-Agrawala & Sin coordinador y con $2(N-1)$ mensajes. & Caída de un nodo. \\ \hline
+Distribuido, muchos nodos & Suzuki-Kasami o Maekawa & Menos mensajes por entrada. & Pérdida del token o deadlock entre quórums. \\ \hline
+Tiempo real & Mutex con herencia de prioridad & Acota la inversión de prioridades. & Cadenas largas de candados anidados. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Ventajas y desventajas}
+
+\begin{table}[H]
+\caption{Fortalezas, limitaciones y casos en que conviene evitar cada mecanismo.}
+\label{tab:ventajas}
+\small
+\begin{tabularx}{\textwidth}{|>{\bfseries}P{2.4cm}|L|L|L|}
+\hline
+Mecanismo & Fortalezas & Limitaciones & Conviene evitarlo cuando \\ \hline
+Peterson & Corto, verificable y sin instrucciones especiales. & Solo dos procesos; espera activa; sensible al reordenamiento de memoria. & Se programa en hardware real sin barreras. \\ \hline
+Dekker & Primera solución correcta por software. & Más complejo que Peterson con las mismas limitaciones. & Se busca claridad en el código. \\ \hline
+Semáforo & Controla recursos con varias unidades y sirve para señalizar eventos. & Errores de uso difíciles de detectar; no tiene dueño. & Basta con proteger un único dato. \\ \hline
+Mutex & Simple y con dueño, lo que facilita detectar errores. & Un solo hilo a la vez; riesgo de deadlock e inversión de prioridades. & La espera es de pocos ciclos dentro del kernel. \\ \hline
+Monitor & Encapsula datos y sincronización en un solo lugar. & Depende del lenguaje; las variables de condición requieren cuidado. & El lenguaje no lo soporta de forma nativa. \\ \hline
+Spinlock & Sin cambio de contexto; latencia mínima. & Consume CPU; malo con un solo núcleo o esperas largas. & La sección crítica puede bloquearse o es larga. \\ \hline
+Lamport distribuido & Orden total de solicitudes sin coordinador. & $3(N-1)$ mensajes; un nodo caído bloquea a todos. & Hay muchos nodos o la red es inestable. \\ \hline
+Ricart-Agrawala & Menos mensajes que Lamport y sin coordinador. & Igual dependencia de todos los nodos. & Los nodos fallan con frecuencia. \\ \hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Resultados esperados}
+
+\begin{itemize}
+  \item \textbf{Diferenciación de los algoritmos.} Se identificaron tres familias: soluciones por software con memoria compartida (Peterson, Dekker y panadería), primitivas del sistema operativo o del lenguaje (semáforo, mutex, monitor y spinlock) y algoritmos por paso de mensajes (Lamport y Ricart-Agrawala), resumidas en las Tablas~\ref{tab:comparativa} y \ref{tab:propiedades}.
+  \item \textbf{Prevención de condiciones de carrera.} En el caso del inventario (Tabla~\ref{tab:carrera}), al proteger la lectura, la verificación y la actualización del \code{stock} con un mutex o con CAS, el segundo hilo lee el valor cero y rechaza la venta, con lo que se evita la sobreventa.
+  \item \textbf{Ventajas y limitaciones.} La espera activa resulta adecuada solo en esperas muy cortas y con varios núcleos (Tabla~\ref{tab:espera}); en los algoritmos distribuidos la eficiencia se mide en mensajes y su principal limitación es la tolerancia a fallos (Tabla~\ref{tab:distribuidos}).
+  \item \textbf{Aplicación en sistemas operativos.} Los spinlocks se reservan al núcleo del sistema, los mutex y monitores a las aplicaciones multihilo y los semáforos a problemas de coordinación como el productor-consumidor (Tabla~\ref{tab:escenarios}).
+\end{itemize}
+
+% =====================================================================
+\section{Preguntas de Control}
+
+\subsection{¿Qué es una condición de carrera?}
+Es la situación en la que el resultado de un programa depende del orden en que se intercalan las instrucciones de varios procesos o hilos que acceden a un dato compartido, cuando al menos uno de ellos lo modifica. En la Tabla~\ref{tab:carrera}, dos hilos leen el mismo \code{stock} antes de que alguno lo actualice y se venden dos unidades de un producto que tenía una.
+
+\subsection{¿Qué se entiende por sección crítica?}
+Es el fragmento de código que accede a un recurso compartido y que debe ejecutar un solo proceso a la vez. Abarca desde la primera lectura del recurso hasta la última escritura que depende de ella, y conviene que sea lo más breve posible, porque mientras un proceso está dentro los demás esperan.
+
+\subsection{¿Cuál es el objetivo principal de la sincronización?}
+Garantizar que los datos compartidos sean correctos sin importar el orden de ejecución de los procesos. Para ello impone exclusión mutua sobre las secciones críticas y, además, coordina el orden de ciertos eventos, como que un consumidor espere hasta que el productor haya dejado un elemento.
+
+\subsection{¿Qué diferencia existe entre mutex y semáforos?}
+El mutex tiene dos estados y un dueño: lo toma un hilo y solo ese hilo puede liberarlo. El semáforo es un contador sin dueño: admite hasta $k$ hilos a la vez y cualquier hilo puede ejecutar \code{signal()}. Por eso el mutex se usa para proteger un dato, y el semáforo para administrar recursos con varias unidades o para que un hilo avise a otro.
+
+\subsection{¿Por qué los spinlocks consumen más CPU?}
+Porque el hilo que espera no se suspende: ejecuta un ciclo que repite la instrucción atómica hasta que el candado queda libre. Durante ese tiempo ocupa el núcleo sin hacer trabajo útil y, cuando varios núcleos esperan el mismo candado, generan además tráfico de coherencia de caché \cite{anderson}.
+
+\subsection{¿Qué ventaja tienen los monitores respecto a los semáforos?}
+En un monitor la exclusión mutua es implícita: el compilador o el entorno de ejecución la aplica al entrar a cualquiera de sus procedimientos. Con semáforos el programador debe colocar manualmente cada \code{wait()} y \code{signal()}, y un error en su orden u omisión produce condiciones de carrera o bloqueos difíciles de encontrar.
+
+\subsection{¿Por qué el algoritmo de Peterson solo funciona para dos procesos?}
+Porque su estructura supone un único rival: cada proceso consulta la bandera de un solo proceso $j$, y la variable \code{favorecido} solo puede ceder la prioridad a uno. Con tres procesos, la condición de espera no considera al tercero y dos procesos podrían entrar a la vez. Para $N$ procesos se usan generalizaciones por niveles o el algoritmo de la panadería \cite{bakery, herlihy}.
+
+\subsection{¿Qué problema intenta resolver el algoritmo de Lamport?}
+El de lograr exclusión mutua entre nodos que no comparten memoria ni un reloj físico. Mediante relojes lógicos establece un orden total de las solicitudes que todos los nodos conocen por igual, de modo que cada uno sabe a quién le corresponde entrar sin necesidad de un coordinador central.
+
+\subsection{¿Qué es un deadlock?}
+Es un bloqueo permanente en el que cada proceso de un grupo espera un recurso que tiene otro proceso del mismo grupo. Se produce cuando se cumplen a la vez cuatro condiciones: exclusión mutua, retención y espera, ausencia de expropiación y espera circular \cite{stallings}. Basta con romper una de ellas para evitarlo; la medida más común es que todos los procesos soliciten los recursos en el mismo orden, lo que impide la espera circular.
+
+\subsection{¿Cuál algoritmo considera más eficiente y por qué?}
+Depende del entorno. En una sola máquina, el mutex es el más eficiente para la mayoría de las aplicaciones, porque cuando está libre se adquiere con una instrucción atómica y, cuando está ocupado, no consume CPU. Entre nodos distribuidos, de los algoritmos de la guía es más eficiente Ricart-Agrawala, que necesita $2(N-1)$ mensajes frente a los $3(N-1)$ de Lamport.
+
+% =====================================================================
+\section{Conclusiones}
+
+\begin{itemize}
+  \item No existe un mecanismo de sincronización óptimo para todos los casos: la elección depende de la duración de la espera, del número de participantes y de si comparten memoria o se comunican por mensajes.
+  \item Peterson y Dekker demuestran que la exclusión mutua puede lograrse solo con software, pero su dependencia del orden de escritura en memoria y su espera activa los dejan hoy como herramientas conceptuales.
+  \item La decisión entre espera activa y bloqueante se reduce a comparar el tiempo de espera con el costo de un cambio de contexto: por debajo de ese costo conviene el spinlock; por encima, el mutex o el semáforo.
+  \item En sistemas distribuidos la sincronización se paga en mensajes y en disponibilidad. Ricart-Agrawala reduce los mensajes respecto a Lamport, pero ambos quedan bloqueados si un nodo deja de responder, lo que muestra la tensión entre consistencia y disponibilidad que plantea el resultado de aprendizaje de la unidad.
+  \item Las trazas paso a paso, como las de las Tablas~\ref{tab:carrera} y \ref{tab:traza-peterson}, permiten verificar si un algoritmo cumple los requisitos de exclusión mutua, progreso y espera limitada mejor que la sola lectura del código.
+\end{itemize}
+
+% =====================================================================
+\section{Recomendaciones}
+
+\begin{itemize}
+  \item Usar las primitivas que ofrece el lenguaje o el sistema operativo en lugar de implementar Peterson o Dekker en programas reales, porque estas ya incluyen las barreras de memoria necesarias.
+  \item Mantener las secciones críticas lo más cortas posible y adquirir siempre los candados en el mismo orden para prevenir deadlocks.
+  \item Complementar este análisis teórico con una implementación práctica que mida el tiempo de espera de un spinlock frente a un mutex con distinto número de hilos.
+  \item En sistemas distribuidos, evaluar la tolerancia a fallos antes que la cantidad de mensajes, ya que un algoritmo eficiente que se bloquea con la caída de un nodo puede no ser aceptable en producción.
+\end{itemize}
+
+% =====================================================================
+\section{Bibliografía / Referencias}
+
+\renewcommand{\refname}{}
+\vspace{-2.2em}
+\begin{thebibliography}{99}
+\small
+\bibitem{guaman} J. Guamán, ``Semana 7,'' material de la asignatura Sistemas Distribuidos, Universidad Nacional de Loja, 2026.
+
+\bibitem{stallings} W. Stallings, \emph{Operating Systems: Internals and Design Principles}, 9.ª ed. Nueva York, NY, EE.\,UU.: Pearson, 2018.
+
+\bibitem{herlihy} M. Herlihy, N. Shavit, V. Luchangco y M. Spear, \emph{The Art of Multiprocessor Programming}, 2.ª ed. Cambridge, MA, EE.\,UU.: Morgan Kaufmann, 2021.
+
+\bibitem{dijkstra65} E. W. Dijkstra, ``Solution of a problem in concurrent programming control,'' \emph{Communications of the ACM}, vol. 8, n.º 9, p. 569, 1965, doi: 10.1145/365559.365617.
+
+\bibitem{bakery} L. Lamport, ``A new solution of Dijkstra's concurrent programming problem,'' \emph{Communications of the ACM}, vol. 17, n.º 8, pp. 453--455, 1974, doi: 10.1145/361082.361093.
+
+\bibitem{anderson} T. E. Anderson, ``The performance of spin lock alternatives for shared-memory multiprocessors,'' \emph{IEEE Transactions on Parallel and Distributed Systems}, vol. 1, n.º 1, pp. 6--16, 1990, doi: 10.1109/71.80120.
+
+\bibitem{downey} A. B. Downey, \emph{The Little Book of Semaphores}, 2.ª ed. Needham, MA, EE.\,UU.: Green Tea Press, 2016.
+
+\bibitem{kshemkalyani} A. D. Kshemkalyani y M. Singhal, \emph{Distributed Computing: Principles, Algorithms, and Systems}. Cambridge, Reino Unido: Cambridge University Press, 2008, cap. 9.
+
+\bibitem{coulouris} G. Coulouris, J. Dollimore, T. Kindberg y G. Blair, \emph{Distributed Systems: Concepts and Design}, 5.ª ed. Boston, MA, EE.\,UU.: Addison-Wesley, 2012, cap. 15.
+
+\bibitem{suzuki} I. Suzuki y T. Kasami, ``A distributed mutual exclusion algorithm,'' \emph{ACM Transactions on Computer Systems}, vol. 3, n.º 4, pp. 344--349, 1985, doi: 10.1145/6110.214406.
+
+\bibitem{maekawa} M. Maekawa, ``A $\sqrt{N}$ algorithm for mutual exclusion in decentralized systems,'' \emph{ACM Transactions on Computer Systems}, vol. 3, n.º 2, pp. 145--159, 1985, doi: 10.1145/214438.214445.
+\end{thebibliography}
+
+% =====================================================================
+\section{Anexos}
+
+\subsection{Anexo A. Declaración de uso de inteligencia artificial}
+
+En la elaboración de este reporte se utilizó Claude (Anthropic) como asistente de redacción. La herramienta apoyó en la organización de la investigación, la redacción del desarrollo teórico, la construcción de las tablas y figuras, la búsqueda y verificación de referencias y el formato en \LaTeX. El estudiante revisó el contenido, verificó las referencias y adaptó el documento. La Tabla~\ref{tab:ia} detalla el porcentaje de uso en cada parte; el total se calcula como el promedio de esos porcentajes ponderado por la extensión de cada parte.
+
+\begin{table}[H]
+\caption{Porcentaje de uso de IA por parte del reporte.}
+\label{tab:ia}
+\begin{tabularx}{\textwidth}{|>{\bfseries}L|P{2.6cm}|P{2.6cm}|}
+\hline
+Parte del reporte & Extensión (páginas) & Uso de IA \\ \hline
+Parte 1: Investigación teórica & 8,0 & 85\,\% \\ \hline
+Parte 2: Análisis comparativo & 2,5 & 85\,\% \\ \hline
+Parte 3: Interpretación & 2,0 & 80\,\% \\ \hline
+Preguntas de control & 2,0 & 80\,\% \\ \hline
+Conclusiones y recomendaciones & 1,0 & 75\,\% \\ \hline
+\textbf{Total del documento (promedio ponderado por extensión)} & \textbf{15,5} & \textbf{83\,\%} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Anexo B. Repositorio}
+
+Portafolio de la asignatura en GitHub:\\
+\url{https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos}
+
+\end{document}
