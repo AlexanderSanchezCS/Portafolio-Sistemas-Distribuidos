@@ -62,7 +62,7 @@ Por indicación del docente, la red de cinco computadoras de la guía se reempla
 ## Estructura del proyecto
 
 ```
-APE8_Alexander_Sanchez/
+APE08_Alexander_Sanchez/
 ├── relojes.py                  # Programa único con los 4 algoritmos
 ├── nodos.json                  # IPs de los nodos y coordinador
 ├── logs/                       # Logs generados por cada algoritmo y nodo

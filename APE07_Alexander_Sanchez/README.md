@@ -45,7 +45,7 @@ Está organizado en las tres partes que pide la guía:
 ## Contenido de la carpeta
 
 ```
-APE7_Alexander_Sanchez/
+APE07_Alexander_Sanchez/
 ├── APE7_Alexander_Sanchez.pdf     # Informe final (Reporte Técnico)
 ├── README.md
 └── latex/                         # Fuente del informe

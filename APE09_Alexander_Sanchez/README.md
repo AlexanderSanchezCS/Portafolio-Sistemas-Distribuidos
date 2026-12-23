@@ -85,7 +85,7 @@ Un único `TOKEN` recorre el anillo `0 → 1 → 2 → 0`. Solo el nodo que tien
 ##  Estructura del proyecto
 
 ```text
-APE9_Alexander_Sanchez/
+APE09_Alexander_Sanchez/
 ├── lab_mutual_exclusion/
 │   └── algoritmos_exclusion.py   # Los tres algoritmos y el menú principal
 ├── README.md
@@ -99,7 +99,7 @@ APE9_Alexander_Sanchez/
 Requisito: Python 3.8 o superior (solo librerías estándar: `multiprocessing`, `queue`, `time`, `random`).
 
 ```bash
-cd APE9_Alexander_Sanchez/lab_mutual_exclusion
+cd APE09_Alexander_Sanchez/lab_mutual_exclusion
 python3 -m py_compile algoritmos_exclusion.py   # validar la sintaxis
 python3 algoritmos_exclusion.py
 ```

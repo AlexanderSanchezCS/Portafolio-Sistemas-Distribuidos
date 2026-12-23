@@ -115,7 +115,7 @@ flowchart LR
 ##  Estructura del proyecto
 
 ```text
-APE6_Alexander_Sanchez/APE_Final_Proyecto/
+APE06_Alexander_Sanchez/APE_Final_Proyecto/
 ├── docker-compose.yml                  # Pila completa (red flota_net)
 ├── infra/
 │   ├── docker-compose.yml              # Solo Mosquitto + RabbitMQ
@@ -183,7 +183,7 @@ Todos los comandos se ejecutan dentro de la carpeta del proyecto:
 
 ```bash
 git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
-cd Portafolio-Sistemas-Distribuidos/APE6_Alexander_Sanchez/APE_Final_Proyecto
+cd Portafolio-Sistemas-Distribuidos/APE06_Alexander_Sanchez/APE_Final_Proyecto
 docker compose up --build -d
 docker compose ps
 ```

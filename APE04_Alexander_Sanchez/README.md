@@ -100,7 +100,7 @@ flowchart LR
 ##  Estructura del proyecto
 
 ```
-APE4_Alexander_Sanchez/
+APE04_Alexander_Sanchez/
 ├── APE4_Alexander_Sanchez.pdf          # Informe del grupo (Reporte Técnico)
 ├── Guia_APE4_Sistemas_Distribuidos.pdf # Guía de la práctica
 ├── README.md
@@ -161,7 +161,7 @@ APE4_Alexander_Sanchez/
 
 ```bash
 git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
-cd Portafolio-Sistemas-Distribuidos/APE4_Alexander_Sanchez/ape
+cd Portafolio-Sistemas-Distribuidos/APE04_Alexander_Sanchez/ape
 pip install -r requirements.txt
 ```
 

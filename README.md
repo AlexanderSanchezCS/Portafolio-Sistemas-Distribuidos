@@ -21,15 +21,15 @@ Sistemas Distribuidos · 6.º ciclo · Docente: Ing. José Guamán
 
 | APE | Tema | Tecnologías |
 |:--:|:--|:--|
-| [**1**](APE1_Alexander_Sanchez) | Arquitecturas de sistemas distribuidos | Informe |
-| [**2**](APE2_Alexander_Sanchez) | Cliente-servidor con archivos | Python · archivos de texto |
-| [**3**](APE3_Alexander_Sanchez) | Sincronización de procesos: exclusión mutua, semáforos y problemas clásicos de concurrencia | Spring Boot · JavaScript · Docker |
-| [**4**](APE4_Alexander_Sanchez) | Comunicación inter-proceso (IPC) y en red con agente de IA | Python · `multiprocessing` · TCP · Ollama |
-| [**5**](APE5_Alexander_Sanchez) | De los sensores a las colas: MQTT + SQLite + RabbitMQ | Python · Mosquitto · SQLite · RabbitMQ |
-| [**6**](APE6_Alexander_Sanchez) | Sistema integral de monitoreo de flota: IoT + microservicios | Python · Spring Boot · RabbitMQ · Docker |
-| [**7**](APE7_Alexander_Sanchez) | Análisis comparativo de algoritmos de sincronización (investigación) | Informe · LaTeX |
-| [**8**](APE8_Alexander_Sanchez) | Sincronización de relojes: Cristian, Berkeley, Lamport y vectores de tiempo | Python · VirtualBox · Wireshark |
-| [**9**](APE9_Alexander_Sanchez) | Algoritmos de exclusión mutua distribuida: Servidor Centralizado, Ricart y Agrawala y Anillo de Token | Python · `multiprocessing` |
+| [**1**](APE01_Alexander_Sanchez) | Arquitecturas de sistemas distribuidos | Informe |
+| [**2**](APE02_Alexander_Sanchez) | Cliente-servidor con archivos | Python · archivos de texto |
+| [**3**](APE03_Alexander_Sanchez) | Sincronización de procesos: exclusión mutua, semáforos y problemas clásicos de concurrencia | Spring Boot · JavaScript · Docker |
+| [**4**](APE04_Alexander_Sanchez) | Comunicación inter-proceso (IPC) y en red con agente de IA | Python · `multiprocessing` · TCP · Ollama |
+| [**5**](APE05_Alexander_Sanchez) | De los sensores a las colas: MQTT + SQLite + RabbitMQ | Python · Mosquitto · SQLite · RabbitMQ |
+| [**6**](APE06_Alexander_Sanchez) | Sistema integral de monitoreo de flota: IoT + microservicios | Python · Spring Boot · RabbitMQ · Docker |
+| [**7**](APE07_Alexander_Sanchez) | Análisis comparativo de algoritmos de sincronización (investigación) | Informe · LaTeX |
+| [**8**](APE08_Alexander_Sanchez) | Sincronización de relojes: Cristian, Berkeley, Lamport y vectores de tiempo | Python · VirtualBox · Wireshark |
+| [**9**](APE09_Alexander_Sanchez) | Algoritmos de exclusión mutua distribuida: Servidor Centralizado, Ricart y Agrawala y Anillo de Token | Python · `multiprocessing` |
 | [**10**](APE10_Alexander_Sanchez) | Algoritmo de elección de coordinador (Bully) | Java · Docker |
 | [**11**](APE11_Alexander_Sanchez) | Tolerancia a fallas bizantinas (BFT): consenso con nodos bizantinos sobre el E-commerce Distribuido | Java · Spring Boot · React · JFreeChart |
 

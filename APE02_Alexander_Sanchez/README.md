@@ -65,7 +65,7 @@ sequenceDiagram
 ## Estructura
 
 ```
-APE2_Alexander_Sanchez/
+APE02_Alexander_Sanchez/
 ├── APE2_Alexander_Sánchez.pdf   # Informe
 ├── README.md
 ├── servidor.py
@@ -81,7 +81,7 @@ Requisito: Python 3.8 o superior. No necesita librerías externas. En Windows se
 
 ```bash
 git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
-cd Portafolio-Sistemas-Distribuidos/APE2_Alexander_Sanchez
+cd Portafolio-Sistemas-Distribuidos/APE02_Alexander_Sanchez
 mkdir -p ../comunicacion
 ```
 

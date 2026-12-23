@@ -57,7 +57,7 @@ El trabajo fue grupal (Grupo 3). **El Ejercicio 3 (Productor-Consumidor) es el d
 
 ```bash
 git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
-cd Portafolio-Sistemas-Distribuidos/APE3_Alexander_Sanchez
+cd Portafolio-Sistemas-Distribuidos/APE03_Alexander_Sanchez
 ```
 
 ---
@@ -97,7 +97,7 @@ docker compose down                                   # apagar
 
 ## Ejecutar los demás ejercicios
 
-Todos siguen el mismo patrón desde la carpeta `APE3_Alexander_Sanchez`:
+Todos siguen el mismo patrón desde la carpeta `APE03_Alexander_Sanchez`:
 
 ```bash
 cd EJERCICIOn                  # n = 1, 2, 4 o 5

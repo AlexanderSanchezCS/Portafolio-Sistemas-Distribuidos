@@ -42,7 +42,7 @@ Sensores simulados de tres vehículos (`VH-001`, `VH-002`, `VH-003`) publican GP
 
 📄 **[Informe del APE 5 (PDF)](APE5_Alexander_S%C3%A1nchez.pdf)**
 
-Esta práctica es la base de la [APE 6](../APE6_Alexander_Sanchez), que agrega un microservicio Spring Boot que consume las colas.
+Esta práctica es la base de la [APE 6](../APE06_Alexander_Sanchez), que agrega un microservicio Spring Boot que consume las colas.
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
 ## Estructura del proyecto
 
 ```
-APE5_Alexander_Sanchez/
+APE05_Alexander_Sanchez/
 ├── APE5_Alexander_Sánchez.pdf
 ├── README.md
 └── PracticasDistribuidos-Mensajeria/mqtt-flota/
@@ -107,7 +107,7 @@ Requisitos: Python 3.8 o superior y Docker con Compose v2.
 
 ```bash
 git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
-cd Portafolio-Sistemas-Distribuidos/APE5_Alexander_Sanchez/PracticasDistribuidos-Mensajeria/mqtt-flota
+cd Portafolio-Sistemas-Distribuidos/APE05_Alexander_Sanchez/PracticasDistribuidos-Mensajeria/mqtt-flota
 
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
