@@ -1,0 +1,60 @@
+1797898362.646985;PC2;HORA LOCAL;19:12:42.646 (antes de sincronizar)
+1797898362.647911;PC2;t1;19:12:42.647  envío de la solicitud (reloj local)
+1797898362.648011;PC2;t2;19:17:43.146  hora del servidor PC1
+1797898362.648082;PC2;t3;19:12:42.647  llegada de la respuesta (reloj local)
+1797898362.648153;PC2;RTT;t3 - t1 = 0.669 ms
+1797898362.648215;PC2;DELAY;RTT / 2 = 0.335 ms
+1797898362.648277;PC2;NUEVO;t2 + Delay = 19:17:43.146
+1797898362.648333;PC2;OFFSET;corrección aplicada = +300.499 s
+1797898663.150304;PC2;AJUSTADO;hora del sistema ahora: 19:17:43.150
+1797898663.151316;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = -1.699 ms
+1797908658.454523;PC2;HORA LOCAL;22:04:18.454 (antes de sincronizar)
+1797908658.530665;PC2;t1;22:04:18.454  envío de la solicitud (reloj local)
+1797908658.530759;PC2;t2;22:05:19.169  hora del servidor PC1
+1797908658.530824;PC2;t3;22:04:18.530  llegada de la respuesta (reloj local)
+1797908658.530867;PC2;RTT;t3 - t1 = 75.887 ms
+1797908658.530908;PC2;DELAY;RTT / 2 = 37.943 ms
+1797908658.530943;PC2;NUEVO;t2 + Delay = 22:05:19.207
+1797908658.530989;PC2;OFFSET;corrección aplicada = +60.677 s
+1797908719.209644;PC2;AJUSTADO;hora del sistema ahora: 22:05:19.209
+1797908719.285808;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = -1.007 ms
+1797908721.365909;PC2;HORA LOCAL;22:05:21.365 (antes de sincronizar)
+1797908721.449737;PC2;t1;22:05:21.365  envío de la solicitud (reloj local)
+1797908721.449825;PC2;t2;22:05:21.412  hora del servidor PC1
+1797908721.449884;PC2;t3;22:05:21.449  llegada de la respuesta (reloj local)
+1797908721.449915;PC2;RTT;t3 - t1 = 83.568 ms
+1797908721.449950;PC2;DELAY;RTT / 2 = 41.784 ms
+1797908721.450017;PC2;NUEVO;t2 + Delay = 22:05:21.454
+1797908721.450065;PC2;OFFSET;corrección aplicada = +0.005 s
+1797908721.456408;PC2;AJUSTADO;hora del sistema ahora: 22:05:21.456
+1797908721.549151;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = -6.264 ms
+1797908723.649240;PC2;HORA LOCAL;22:05:23.649 (antes de sincronizar)
+1797908723.729415;PC2;t1;22:05:23.649  envío de la solicitud (reloj local)
+1797908723.729491;PC2;t2;22:05:23.688  hora del servidor PC1
+1797908723.729539;PC2;t3;22:05:23.729  llegada de la respuesta (reloj local)
+1797908723.729572;PC2;RTT;t3 - t1 = 79.818 ms
+1797908723.729608;PC2;DELAY;RTT / 2 = 39.909 ms
+1797908723.729653;PC2;NUEVO;t2 + Delay = 22:05:23.728
+1797908723.729692;PC2;OFFSET;corrección aplicada = -0.000 s
+1797908723.730633;PC2;AJUSTADO;hora del sistema ahora: 22:05:23.730
+1797908723.808800;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = -1.292 ms
+1797908725.895390;PC2;HORA LOCAL;22:05:25.895 (antes de sincronizar)
+1797908725.989008;PC2;t1;22:05:25.895  envío de la solicitud (reloj local)
+1797908725.989145;PC2;t2;22:05:25.950  hora del servidor PC1
+1797908725.989247;PC2;t3;22:05:25.988  llegada de la respuesta (reloj local)
+1797908725.989330;PC2;RTT;t3 - t1 = 93.269 ms
+1797908725.989410;PC2;DELAY;RTT / 2 = 46.635 ms
+1797908725.989502;PC2;NUEVO;t2 + Delay = 22:05:25.997
+1797908725.989585;PC2;OFFSET;corrección aplicada = +0.009 s
+1797908725.999098;PC2;AJUSTADO;hora del sistema ahora: 22:05:25.998
+1797908726.079046;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = +5.394 ms
+1797908728.138674;PC2;HORA LOCAL;22:05:28.138 (antes de sincronizar)
+1797908728.216273;PC2;t1;22:05:28.138  envío de la solicitud (reloj local)
+1797908728.216353;PC2;t2;22:05:28.170  hora del servidor PC1
+1797908728.216391;PC2;t3;22:05:28.216  llegada de la respuesta (reloj local)
+1797908728.216444;PC2;RTT;t3 - t1 = 77.336 ms
+1797908728.216499;PC2;DELAY;RTT / 2 = 38.668 ms
+1797908728.216542;PC2;NUEVO;t2 + Delay = 22:05:28.209
+1797908728.216573;PC2;OFFSET;corrección aplicada = -0.007 s
+1797908728.210462;PC2;AJUSTADO;hora del sistema ahora: 22:05:28.210
+1797908728.273964;PC2;VERIFICACION;diferencia con el servidor tras el ajuste = +5.913 ms

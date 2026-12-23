@@ -1,0 +1,12 @@
+1797907103.157297;PC2;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907152.926638;PC2;RECIBE;de PC1 V=[2, 0, 0] 'hola' | max([0, 0, 0],[2, 0, 0]) +1 -> [2, 1, 0]
+1797907474.680688;PC2;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907533.973468;PC2;RECIBE;de PC1 V=[2, 0, 0] 'hola' | max([0, 0, 0],[2, 0, 0]) +1 -> [2, 1, 0]
+1797907670.474615;PC2;ENVIA;a PC2 V=[2, 2, 0] 'causa'
+1797907670.474785;PC2;RECIBE;de PC2 V=[2, 2, 0] 'causa' | max([2, 2, 0],[2, 2, 0]) +1 -> [2, 3, 0]
+1797907681.655092;PC2;ENVIA;a PC3 V=[2, 4, 0] 'efecto'
+1797907916.693864;PC2;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907956.820488;PC2;RECIBE;de PC1 V=[2, 0, 0] 'hola' | max([0, 0, 0],[2, 0, 0]) +1 -> [2, 1, 0]
+1797907982.080391;PC2;ENVIA;a PC3 V=[2, 2, 0] 'reenvio'
+1797908096.675522;PC2;RECIBE;de PC1 V=[5, 0, 0] 'causa' | max([2, 2, 0],[5, 0, 0]) +1 -> [5, 3, 0]
+1797908118.348691;PC2;ENVIA;a PC3 V=[5, 4, 0] 'efecto'

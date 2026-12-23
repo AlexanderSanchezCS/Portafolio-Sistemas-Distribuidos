@@ -1,0 +1,10 @@
+1797898852.162455;PC3;HORA LOCAL;19:20:52.162 (antes de sincronizar)
+1797898852.163173;PC3;t1;19:20:52.162  envío de la solicitud (reloj local)
+1797898852.163266;PC3;t2;19:17:55.840  hora del servidor PC1
+1797898852.163434;PC3;t3;19:20:52.162  llegada de la respuesta (reloj local)
+1797898852.163633;PC3;RTT;t3 - t1 = 0.446 ms
+1797898852.163760;PC3;DELAY;RTT / 2 = 0.223 ms
+1797898852.163859;PC3;NUEVO;t2 + Delay = 19:17:55.840
+1797898852.163920;PC3;OFFSET;corrección aplicada = -176.322 s
+1797898675.846596;PC3;AJUSTADO;hora del sistema ahora: 19:17:55.846
+1797898675.848090;PC3;VERIFICACION;diferencia con el servidor tras el ajuste = -1.552 ms

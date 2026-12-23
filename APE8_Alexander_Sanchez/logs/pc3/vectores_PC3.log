@@ -1,0 +1,19 @@
+1797907113.042268;PC3;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907159.644567;PC3;EVENTO;evento local -> [0, 0, 1]
+1797907244.412637;PC3;VECTOR;[0, 0, 1]
+1797907248.025373;PC3;COMPARA;se necesitan al menos 2 mensajes recibidos
+1797907490.613748;PC3;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907545.517784;PC3;EVENTO;evento local -> [0, 0, 1]
+1797907599.704613;PC3;RECIBE;de PC1 V=[4, 0, 0] 'dato' | max([0, 0, 1],[4, 0, 0]) +1 -> [4, 0, 2]
+1797907655.517341;PC3;COMPARA;se necesitan al menos 2 mensajes recibidos
+1797907681.127087;PC3;RECIBE;de PC2 V=[2, 4, 0] 'efecto' | max([4, 0, 2],[2, 4, 0]) +1 -> [4, 4, 3]
+1797907691.771972;PC3;COMPARA;A=PC1[4, 0, 0]  B=PC2[2, 4, 0]  =>  A || B  CONCURRENTES
+1797907924.822943;PC3;INICIO;Vectores UDP 5004, posiciones PC[1, 2, 3], V=[0, 0, 0]
+1797907965.285918;PC3;EVENTO;evento local -> [0, 0, 1]
+1797907981.530773;PC3;RECIBE;de PC2 V=[2, 2, 0] 'reenvio' | max([0, 0, 1],[2, 2, 0]) +1 -> [2, 2, 2]
+1797908037.317196;PC3;RECIBE;de PC1 V=[4, 0, 0] 'dato' | max([2, 2, 2],[4, 0, 0]) +1 -> [4, 2, 3]
+1797908074.500722;PC3;COMPARA;A=PC2[2, 2, 0]  B=PC1[4, 0, 0]  =>  A || B  CONCURRENTES
+1797908117.789341;PC3;RECIBE;de PC2 V=[5, 4, 0] 'efecto' | max([4, 2, 3],[5, 4, 0]) +1 -> [5, 4, 4]
+1797908133.770014;PC3;COMPARA;A=PC2[2, 2, 0]  B=PC1[4, 0, 0]  =>  A || B  CONCURRENTES
+1797908133.770097;PC3;COMPARA;A=PC2[2, 2, 0]  B=PC2[5, 4, 0]  =>  A -> B (A ocurrió antes que B)
+1797908133.770136;PC3;COMPARA;A=PC1[4, 0, 0]  B=PC2[5, 4, 0]  =>  A -> B (A ocurrió antes que B)
