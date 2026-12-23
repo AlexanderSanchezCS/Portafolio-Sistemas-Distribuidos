@@ -1,104 +1,166 @@
-# De los sensores a las colas: MQTT + SQLite + RabbitMQ
+<div align="center">
+
+# De los Sensores a las Colas
+
+### APE 5 · Telemetría vehicular con MQTT, SQLite y RabbitMQ
+
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Mosquitto](https://img.shields.io/badge/Mosquitto-MQTT-3C5280?style=for-the-badge&logo=eclipsemosquitto&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-AMQP-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Persistencia-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+**Universidad Nacional de Loja** · Carrera de Computación · Sistemas Distribuidos · 6.º ciclo
+
+**Docente:** Ing. José Guamán  **Autor:** Alexander Sánchez
+
+</div>
+
+---
+
+## Contenido
+
+- [Descripción](#descripción)
+- [Arquitectura](#arquitectura)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Componentes](#componentes)
+- [Ejecución](#ejecución)
+- [Verificación](#verificación)
+- [Detener los servicios](#detener-los-servicios)
+
+---
 
 ## Descripción
-Proyecto de integración de sensores de telemetría vehicular mediante el protocolo MQTT, almacenamiento de información en SQLite y distribución de mensajes mediante RabbitMQ.
 
-El sistema simula información de vehículos, recibe los datos mediante Mosquitto, identifica condiciones de alerta y almacena los registros para su posterior verificación.
+Sensores simulados de tres vehículos (`VH-001`, `VH-002`, `VH-003`) publican GPS, temperatura y nivel de combustible por **MQTT**. Un suscriptor guarda todas las lecturas en **SQLite** y un puente las distribuye en colas de **RabbitMQ**:
 
-## Contenido de esta carpeta
-- [Informe del APE 5 (PDF)](APE5_Alexander_S%C3%A1nchez.pdf)
-- `PracticasDistribuidos-Mensajeria/`: código fuente y configuración de la práctica
+| Condición | Mensaje | Cola de RabbitMQ |
+|:--|:--|:--|
+| Toda lectura GPS | Telemetría | `cola.gps.telemetria` |
+| Temperatura mayor a 4 °C | `TEMP_ALERT` | `cola.alertas.temperatura` |
+| Combustible menor al 20 % | `FUEL_LOW` | `cola.combustible.nivel` |
 
-## Tecnologías utilizadas
-- Python
-- MQTT (Mosquitto)
-- SQLite
-- RabbitMQ
-- Docker y Docker Compose
-- Paho MQTT
-- Pika
+📄 **[Informe del APE 5 (PDF)](APE5_Alexander_S%C3%A1nchez.pdf)**
+
+Esta práctica es la base de la [APE 6](../APE6_Alexander_Sanchez), que agrega un microservicio Spring Boot que consume las colas.
+
+---
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    SIM["simulador_sensores.py<br/>3 vehículos"] -- "MQTT<br/>flota/{id}/{sensor}" --> MQ[("Mosquitto<br/>:1883")]
+    PA["prueba_alertas.py"] -- MQTT --> MQ
+    MQ --> SUB["suscriptor_sqlite.py"]
+    MQ --> BR["mqtt_rabbitmq_bridge.py"]
+    SUB --> DB[("telemetria.db<br/>SQLite")]
+    BR -- "GPS" --> Q0["cola.gps.telemetria"]
+    BR -- "temp > 4 °C" --> Q1["cola.alertas.temperatura"]
+    BR -- "fuel < 20 %" --> Q2["cola.combustible.nivel"]
+    subgraph RMQ["RabbitMQ :5672 · panel :15672"]
+        Q0
+        Q1
+        Q2
+    end
+```
+
+---
 
 ## Estructura del proyecto
+
 ```
-mqtt-flota/
-├── docker-compose.yml
-├── mosquitto/
-│   ├── config/
-│   │   └── mosquitto.conf
-│   ├── data/
-│   └── log/
-├── simulador_sensores.py
-├── suscriptor_sqlite.py
-├── mqtt_rabbitmq_bridge.py
-├── prueba_alertas.py
-├── verificar_resultados.py
-├── requirements.txt
-└── telemetria.db
+APE5_Alexander_Sanchez/
+├── APE5_Alexander_Sánchez.pdf
+├── README.md
+└── PracticasDistribuidos-Mensajeria/mqtt-flota/
+    ├── docker-compose.yml          # Mosquitto + RabbitMQ
+    ├── mosquitto/config/mosquitto.conf
+    ├── requirements.txt            # paho-mqtt, pika
+    ├── simulador_sensores.py
+    ├── suscriptor_sqlite.py
+    ├── mqtt_rabbitmq_bridge.py
+    ├── prueba_alertas.py
+    ├── verificar_resultados.py
+    └── telemetria.db               # Base generada en las pruebas
 ```
 
-## Instalación
-Entrar a la carpeta del proyecto:
-```
-cd PracticasDistribuidos-Mensajeria/mqtt-flota
-```
+---
 
-Crear y activar el entorno virtual:
-```
-python -m venv .venv
-source .venv/bin/activate
-```
+## Componentes
 
-Instalar dependencias:
-```
-pip install -r requirements.txt
-```
+| Script | Función |
+|:--|:--|
+| `simulador_sensores.py` | Publica lecturas aleatorias de GPS, temperatura y combustible de los 3 vehículos |
+| `suscriptor_sqlite.py` | Se suscribe a todos los tópicos y guarda cada lectura en `gps_data`, `temp_data` o `fuel_data` |
+| `mqtt_rabbitmq_bridge.py` | Reenvía el GPS a su cola, evalúa los umbrales y publica las alertas en RabbitMQ |
+| `prueba_alertas.py` | Publica valores controlados que deben disparar las dos alertas |
+| `verificar_resultados.py` | Muestra cuántos registros hay en cada tabla y las últimas lecturas |
 
-Iniciar los servicios:
-```
-docker compose up -d
-```
+---
 
 ## Ejecución
-Ejecutar cada componente en una terminal independiente (dentro de `PracticasDistribuidos-Mensajeria/mqtt-flota` y con el entorno virtual activado):
 
-1. Suscriptor MQTT y SQLite
-```
-python -u suscriptor_sqlite.py
-```
+Requisitos: Python 3.8 o superior y Docker con Compose v2.
 
-2. Puente MQTT-RabbitMQ
-```
-python -u mqtt_rabbitmq_bridge.py
-```
+### 1. Preparar el entorno
 
-3. Simulación de sensores
-```
-python -u simulador_sensores.py
-```
+```bash
+git clone https://github.com/AlexanderSanchezCS/Portafolio-Sistemas-Distribuidos.git
+cd Portafolio-Sistemas-Distribuidos/APE5_Alexander_Sanchez/PracticasDistribuidos-Mensajeria/mqtt-flota
 
-4. Pruebas controladas
-```
-python -u prueba_alertas.py
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+docker compose up -d
+docker compose ps                # mosquitto_broker y rabbitmq_broker en Up
 ```
 
-5. Verificación de resultados
+### 2. Ejecutar los componentes
+
+Cada uno en su propia terminal, dentro de `mqtt-flota/` y con el entorno virtual activado, en este orden:
+
+```bash
+python -u suscriptor_sqlite.py       # Terminal 1
+python -u mqtt_rabbitmq_bridge.py    # Terminal 2
+python -u simulador_sensores.py      # Terminal 3
 ```
+
+Con el sistema en marcha, en una cuarta terminal:
+
+```bash
+python -u prueba_alertas.py          # fuerza una alerta de temperatura y otra de combustible
+```
+
+---
+
+## Verificación
+
+**SQLite:**
+
+```bash
 python -u verificar_resultados.py
 ```
 
-## Condiciones de alerta
-- Temperatura superior a 4 °C: genera una alerta de temperatura.
-- Nivel de combustible inferior al 20 %: genera una alerta de combustible bajo.
+Muestra el número de registros de `gps_data`, `temp_data` y `fuel_data`, y las últimas lecturas de temperatura.
 
-## Colas de RabbitMQ
-- `cola.gps.telemetria`
-- `cola.alertas.temperatura`
-- `cola.combustible.nivel`
+**RabbitMQ:** abrir **http://localhost:15672** (usuario `guest`, contraseña `guest`) y, en la pestaña **Queues**, comprobar que `cola.gps.telemetria`, `cola.alertas.temperatura` y `cola.combustible.nivel` reciben mensajes.
 
-## Resultados
-La información recibida se almacena en SQLite y los mensajes correspondientes se distribuyen en las colas de RabbitMQ para su procesamiento.
+---
 
 ## Detener los servicios
-```
+
+`Ctrl + C` en cada terminal y luego:
+
+```bash
 docker compose down
 ```
+
+---
+
+<div align="center">
+
+Universidad Nacional de Loja · 2026
+
+</div>
