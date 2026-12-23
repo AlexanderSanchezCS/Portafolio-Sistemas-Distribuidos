@@ -41,6 +41,8 @@ Esta práctica simula un sistema de **asignación de pedidos tipo delivery** que
 
 La decisión de qué *worker* atiende cada pedido la toma un **agente de IA** (modelo `qwen3-coder:30b` servido por Ollama / Open WebUI), que evalúa la distancia, la prioridad y la carga de cada nodo. Si la IA no está disponible, el gateway aplica una **regla fija de respaldo** (menor carga) y el sistema sigue funcionando.
 
+📄 **[Informe del APE 4 (PDF)](APE4_Alexander_Sanchez.pdf)** · Trabajo grupal: Isaac Cartuche, Isabel Morocho, Emilio Jaramillo y Alexander Sánchez.
+
 ---
 
 ##  Arquitectura
@@ -99,8 +101,9 @@ flowchart LR
 
 ```
 APE4_Alexander_Sanchez/
+├── APE4_Alexander_Sanchez.pdf          # Informe del grupo (Reporte Técnico)
+├── Guia_APE4_Sistemas_Distribuidos.pdf # Guía de la práctica
 ├── README.md
-├── ape_guia 4 distribuidos-signed-signed-firmado.pdf   # Guía de la práctica
 └── ape/
     ├── requirements.txt
     ├── cliente_system/
